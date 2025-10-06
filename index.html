@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQMoney - Quick Cash With IQ Tests</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Earn money online by participating in IQ tests and surveys">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">IQMoney</div>
+        <div class="nav-items">
+            <a href="#" class="active" data-lang="nav_studies">Studies</a>
+            <a href="#" onclick="showProfile()" data-lang="nav_account">Account</a>
+            <a href="#" onclick="showHistory()" data-lang="nav_results">Results</a>
+        </div>
+        <div class="language-selector">
+            <select id="languageSelector">
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+            </select>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-label">Performance Score</span>
+                    <span class="stat-value" id="iq-display">100</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💶</div>
+                <div class="stat-info">
+                    <span class="stat-label">Compensation</span>
+                    <span class="stat-value" id="money-display">0.00 €</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-info">
+                    <span class="stat-label">Studies Completed</span>
+                    <span class="stat-value" id="tests-completed">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="payout-section">
+            <button id="payout-button" class="gradient-button" disabled>
+                <span class="button-text">Request Payout</span>
+                <span class="button-icon">→</span>
+            </button>
+            <div class="payout-info">
+                <p>Minimum payout: 5.00 €</p>
+                <p class="small-text">Payments processed within 24 hours</p>
+            </div>
+        </div>
+
+        <div class="tests-grid">
+            <div class="test-card premium" id="iq-test-1">
+                <div class="test-badge">Study A</div>
+                <h2>Cognitive Pattern Recognition</h2>
+                <div class="test-details">
+                    <p>Academic Research Study</p>
+                    <p class="reward">Compensation: 2.00 €</p>
+                    <p class="time">Duration: 5-10 min</p>
+                </div>
+                <button onclick="startTest('iq1')" class="start-button">Participate</button>
+            </div>
+
+            <div class="test-card featured" id="iq-test-2">
+                <div class="test-badge">Study B</div>
+                <h2>Problem-Solving Assessment</h2>
+                <div class="test-details">
+                    <p>University Research Project</p>
+                    <p class="reward">Compensation: 2.00 €</p>
+                    <p class="time">Duration: 8-12 min</p>
+                </div>
+                <button onclick="startTest('iq2')" class="start-button">Participate</button>
+            </div>
+
+            <div class="test-card special" id="consumer-test">
+                <div class="test-badge">Market Research</div>
+                <h2>Technology Adoption Study</h2>
+                <div class="test-details">
+                    <p>Consumer Behavior Analysis</p>
+                    <p class="reward">Compensation: 2.00 €</p>
+                    <p class="time">Duration: 3-5 min</p>
+                </div>
+                <button onclick="startTest('consumer')" class="start-button">Participate</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="test-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+            <div id="question-container"></div>
+            <div class="timer" id="question-timer">30</div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
